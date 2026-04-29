@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BoostWP Vente - Optimisation WordPress</title>
+    <meta
+      name="description"
+      content="Application d'aide a l'optimisation des ventes pour sites WordPress et boutiques WooCommerce."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero" id="top">
+        <section class="hero-copy">
+          <p class="eyebrow">WordPress + WooCommerce</p>
+          <h1>Optimisez vos ventes sans reconstruire votre site.</h1>
+          <p>
+            Auditez les leviers qui freinent vos conversions, estimez le revenu
+            recuperable et obtenez une feuille de route priorisee pour vos sites
+            WordPress.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#audit">Lancer l'audit</a>
+            <a class="button button-secondary" href="#playbook">Voir le plan</a>
+          </div>
+        </section>
+
+        <aside class="hero-card" aria-label="Apercu du score d'optimisation">
+          <div class="score-ring" id="scoreGauge">
+            <strong id="scoreValue">72</strong>
+            <span>/100</span>
+          </div>
+          <h2 id="scoreTitle">Potentiel important</h2>
+          <p id="scoreLabel">
+            Completez l'audit pour prioriser les actions commerciales les plus
+            rentables.
+          </p>
+          <ul class="check-list">
+            <li>Diagnostic conversion, panier et vitesse</li>
+            <li>Projection de revenu mensuel recuperable</li>
+            <li>Actions compatibles WordPress et WooCommerce</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main>
+        <section class="section" id="audit">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Diagnostic guide</p>
+              <h2>Analysez vos priorites de croissance.</h2>
+              <p>
+                Renseignez les donnees principales de votre site. L'application
+                calcule un score, simule le revenu additionnel et classe les
+                optimisations a lancer en premier.
+              </p>
+            </div>
+          </div>
+
+          <form class="panel audit-grid" id="auditForm">
+            <div class="field">
+              <label for="monthlyVisitors">Visiteurs mensuels</label>
+              <input id="monthlyVisitors" name="monthlyVisitors" type="number" min="0" step="100" value="18000" />
+              <span>Sessions ou utilisateurs mensuels issus de votre analytics.</span>
+            </div>
+
+            <div class="field">
+              <label for="conversionRate">Taux de conversion actuel (%)</label>
+              <input id="conversionRate" name="conversionRate" type="number" min="0" max="100" step="0.1" value="1.4" />
+              <span>Commandes divisees par visiteurs sur la meme periode.</span>
+            </div>
+
+            <div class="field">
+              <label for="averageOrder">Panier moyen (EUR)</label>
+              <input id="averageOrder" name="averageOrder" type="number" min="0" step="1" value="48" />
+              <span>Valeur moyenne d'une commande WooCommerce.</span>
+            </div>
+
+            <div class="field">
+              <label for="cartAbandonment">Abandon panier estime (%)</label>
+              <input id="cartAbandonment" name="cartAbandonment" type="number" min="0" max="95" step="1" value="72" />
+              <span>Si vous ne savez pas, gardez une valeur entre 65 et 75%.</span>
+            </div>
+
+            <div class="field">
+              <label for="loadTime">Temps de chargement mobile (s)</label>
+              <input id="loadTime" name="loadTime" type="number" min="0" step="0.1" value="3.4" />
+              <span>Temps observe sur les pages produit et panier.</span>
+            </div>
+
+            <div class="field">
+              <label for="mobileConversionGap">Ecart conversion mobile (%)</label>
+              <input id="mobileConversionGap" name="mobileConversionGap" type="number" min="0" max="90" step="1" value="32" />
+              <span>Perte relative du mobile par rapport au desktop.</span>
+            </div>
+
+            <div class="field full-width">
+              <label for="businessGoal">Objectif prioritaire</label>
+              <select id="businessGoal" name="businessGoal">
+                <option value="conversion">Augmenter le taux de conversion</option>
+                <option value="basket">Augmenter le panier moyen</option>
+                <option value="retention">Relancer les prospects et clients</option>
+                <option value="tracking">Mieux mesurer les campagnes</option>
+              </select>
+              <span>Le plan d'action mettra cet objectif en avant.</span>
+            </div>
+
+            <button class="button button-primary full-width" type="submit">
+              Calculer mon potentiel
+            </button>
+          </form>
+        </section>
+
+        <section class="section" aria-live="polite">
+          <div class="result-grid">
+            <article class="metric-card">
+              <span>Revenu recuperable</span>
+              <strong id="revenuePotential">0 EUR</strong>
+              <small id="revenueDetails">Estimation mensuelle basee sur vos indicateurs.</small>
+            </article>
+            <article class="metric-card">
+              <span>Taux vise realiste</span>
+              <strong id="targetRate">0%</strong>
+              <small>Projection prudente apres correction des frictions principales.</small>
+            </article>
+            <article class="metric-card">
+              <span>Commandes additionnelles</span>
+              <strong id="additionalOrders">0</strong>
+              <small>Commandes mensuelles potentielles avec le meme trafic.</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="priorites">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Priorites</p>
+              <h2>Actions recommandees pour votre site.</h2>
+              <p>
+                Les cartes ci-dessous combinent impact commercial, effort et
+                compatibilite avec les outils WordPress courants.
+              </p>
+            </div>
+          </div>
+          <div class="actions-grid" id="priorityList"></div>
+        </section>
+
+        <section class="section" id="playbook">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Execution</p>
+              <h2>Playbook WordPress pret a appliquer.</h2>
+            </div>
+          </div>
+          <div class="playbook-grid" id="planList"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>BoostWP Vente - Prototype d'application pour optimiser la vente sur sites WordPress.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
